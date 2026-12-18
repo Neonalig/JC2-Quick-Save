@@ -1,6 +1,6 @@
 # Quick Save
 
-Install Asset Composition 0.9.8 or later and deploy the ZIP through Vortex. Open **Mods** in the main or pause menu, choose Quick Save, pick the slot, accept changes and restart JC2. Settings are saved per profile.
+Install Asset Composition 0.10.0 or later and deploy the ZIP through Vortex. Open **Mods** in the main or pause menu, choose Quick Save, pick the slot, accept changes and restart JC2. Settings are saved per profile.
 
 | Key | Action |
 | --- | --- |
