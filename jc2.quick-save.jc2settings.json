@@ -7,38 +7,12 @@
   "frameworkVersion": "0.9.8",
   "settings": [
     {
-      "key": "Enabled",
-      "label": "Quick Save",
-      "description": "Save and load with the Quick Save and Quick Load keys. Rebind them under Controls > General.",
-      "default": "1",
-      "group": "General",
-      "apply": "restart",
-      "choices": [
-        {
-          "value": "1",
-          "label": "Enabled",
-          "chip": "Recommended",
-          "description": "Quick Save (F7) and Quick Load (F8) work in free roam."
-        },
-        {
-          "value": "0",
-          "label": "Disabled",
-          "chip": "Vanilla",
-          "description": "The keys do nothing, as in the original game."
-        }
-      ]
-    },
-    {
       "key": "Slot",
       "label": "Quick Save Slot",
       "default": "10",
       "group": "General",
       "apply": "restart",
       "description": "The save slot Quick Save overwrites and Quick Load reads. Slot 0 is the game's autosave and is never used.",
-      "visibleWhen": {
-        "key": "Enabled",
-        "value": "1"
-      },
       "choices": [
         {
           "value": "10",

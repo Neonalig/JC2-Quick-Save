@@ -46,11 +46,6 @@ bool Supported(const IMAGE_NT_HEADERS32& nt)
         nt.FileHeader.TimeDateStamp == 0x4C1B5791 && nt.OptionalHeader.SizeOfImage == 0x10D2000;
 }
 
-bool Enabled(const wchar_t* ini)
-{
-    return GetPrivateProfileIntW(L"General", L"Enabled", 1, ini) != 0;
-}
-
 bool StockCode()
 {
     return !std::memcmp(image + kSaveGame, "\x55\x8B\xEC\x8B\x45\x08\x8B\x0D\x34\xFC\x18\x01", 12) &&
@@ -217,17 +212,15 @@ extern "C" __declspec(dllexport) void __cdecl InitializeASI()
     const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(image);
     const bool supported = dos && dos->e_magic == IMAGE_DOS_SIGNATURE &&
         Supported(*reinterpret_cast<const IMAGE_NT_HEADERS32*>(image + dos->e_lfanew)) && StockCode();
-    const bool enabled = Enabled(ini.c_str());
     slot = quicksave::SlotSetting(GetPrivateProfileIntW(L"General", L"Slot", quicksave::kDefaultSlot, ini.c_str()));
     if (jc2::logging::Enabled(ini.c_str(), L"General"))
     {
         const auto log = root / L"JC2QuickSave.log";
         wcscpy_s(logPath, log.c_str());
         DeleteFileW(log.c_str());
-        Log(!supported ? "Quick Save " MOD_VERSION " unsupported executable." :
-            enabled ? "Quick Save " MOD_VERSION " enabled." : "Quick Save " MOD_VERSION " disabled.");
+        Log(supported ? "Quick Save " MOD_VERSION " loaded." : "Quick Save " MOD_VERSION " unsupported executable.");
     }
-    if (!supported || !enabled)
+    if (!supported)
         return;
     if (!jc2::ScheduleStartup("QuickSave::Install", Start))
         Log("Could not schedule startup. Check Asset Composition 0.9.8 or later.");
