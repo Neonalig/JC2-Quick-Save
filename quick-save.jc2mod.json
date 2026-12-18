@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "jc2.quick-save",
+  "contributions": [
+    {
+      "asset": "gui/frontend.blz",
+      "schema": "jc2.frontend.controls/1",
+      "operations": [
+        {"op": "insert-row", "action": "QUICK_SAVE", "label": "Quick Save"},
+        {"op": "insert-row", "action": "QUICK_LOAD", "label": "Quick Load"}
+      ]
+    },
+    {
+      "asset": "settings/keymap_keyboard.bin",
+      "schema": "jc2.keymap.keyboard/1",
+      "operations": [
+        {"op": "add-default", "action": "QUICK_LOAD", "key": "F8", "record": 956324081}
+      ]
+    }
+  ]
+}

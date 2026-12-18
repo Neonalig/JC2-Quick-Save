@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "id": "jc2.quick-save",
+  "name": "Quick Save",
+  "asi": "JC2QuickSave.asi",
+  "section": "General",
+  "frameworkVersion": "0.9.8",
+  "settings": [
+    {
+      "key": "Enabled",
+      "label": "Quick Save",
+      "description": "Save and load with the Quick Save and Quick Load keys. Rebind them under Controls > General.",
+      "default": "1",
+      "group": "General",
+      "apply": "restart",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Enabled",
+          "chip": "Recommended",
+          "description": "Quick Save (F7) and Quick Load (F8) work in free roam."
+        },
+        {
+          "value": "0",
+          "label": "Disabled",
+          "chip": "Vanilla",
+          "description": "The keys do nothing, as in the original game."
+        }
+      ]
+    },
+    {
+      "key": "Slot",
+      "label": "Quick Save Slot",
+      "default": "10",
+      "group": "General",
+      "apply": "restart",
+      "description": "The save slot Quick Save overwrites and Quick Load reads. Slot 0 is the game's autosave and is never used.",
+      "visibleWhen": {
+        "key": "Enabled",
+        "value": "1"
+      },
+      "choices": [
+        {
+          "value": "10",
+          "label": "Slot 10",
+          "chip": "Recommended",
+          "description": "Use user save #10. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "9",
+          "label": "Slot 9",
+          "description": "Use user save #9. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "8",
+          "label": "Slot 8",
+          "description": "Use user save #8. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "7",
+          "label": "Slot 7",
+          "description": "Use user save #7. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "6",
+          "label": "Slot 6",
+          "description": "Use user save #6. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "5",
+          "label": "Slot 5",
+          "description": "Use user save #5. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "4",
+          "label": "Slot 4",
+          "description": "Use user save #4. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "3",
+          "label": "Slot 3",
+          "description": "Use user save #3. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "2",
+          "label": "Slot 2",
+          "description": "Use user save #2. Quick Save overwrites it without asking."
+        },
+        {
+          "value": "1",
+          "label": "Slot 1",
+          "description": "Use user save #1. Quick Save overwrites it without asking."
+        }
+      ]
+    },
+    {
+      "key": "Logging",
+      "label": "Diagnostic Logging",
+      "description": "Record diagnostic information in the mod log.",
+      "default": "0",
+      "group": "Diagnostics",
+      "apply": "restart",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Disabled",
+          "chip": "Recommended",
+          "description": "Keep diagnostic logging off."
+        },
+        {
+          "value": "1",
+          "label": "Enabled",
+          "description": "Record diagnostic information."
+        }
+      ]
+    }
+  ]
+}
