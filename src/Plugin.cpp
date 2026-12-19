@@ -21,7 +21,9 @@ constexpr DWORD kSlots = 0x3F0, kSlotSize = 0x38, kSlotUsed = 0x2C;
 constexpr DWORD kCooldownMs = 1500;
 
 BYTE* image;
-wchar_t logPath[MAX_PATH]{};
+jc2::logging::Live logFile;
+jc2::LiveSettings liveSettings{"jc2.quick-save"};
+wchar_t iniPath[MAX_PATH]{};
 int slot = quicksave::kDefaultSlot;
 const jc2::ControlsV1* controls;
 jc2::Control saveKey{}, loadKey{};
@@ -37,7 +39,7 @@ template<typename T> T Read(const BYTE* object, DWORD offset)
 
 void Log(const char* message)
 {
-    jc2::logging::Write(logPath, message);
+    logFile.Write(message);
 }
 
 bool Supported(const IMAGE_NT_HEADERS32& nt)
@@ -93,7 +95,7 @@ void* Input()
 
 void LogAction(const char* action, const char* result)
 {
-    if (!*logPath)
+    if (!logFile.Enabled())
         return;
     char line[160];
     sprintf_s(line, "%s slot %d: %s", action, slot, result);
@@ -137,11 +139,30 @@ void QuickLoad(BYTE* game)
     LogAction("Quick Load", started ? "started." : "the game declined the load.");
 }
 
+// Re-reads Slot and Logging after a Mods menu save. Both only matter when a key fires, so they apply at once.
+void ApplySettings()
+{
+    if (!liveSettings.Changed())
+        return;
+    const int nextSlot = quicksave::SlotSetting(GetPrivateProfileIntW(L"General", L"Slot", quicksave::kDefaultSlot, iniPath));
+    const bool logging = jc2::logging::Enabled(iniPath, L"General");
+    if (nextSlot == slot && logging == logFile.Enabled())
+        return;
+    char line[160];
+    sprintf_s(line, "Applied saved settings: Slot=%d, Logging=%d.", nextSlot, logging ? 1 : 0);
+    if (logging)
+        logFile.Enable(true);
+    Log(line);
+    logFile.Enable(logging);
+    slot = nextSlot;
+}
+
 bool __cdecl Poll(const MSG* message)
 {
     if (message)
         return true;
     const jc2::HandlerScope handler("QuickSave::Poll");
+    ApplySettings();
     void* input = Input();
     if (!input || !Focused() || !jc2::ReadGameplayState(image).Interactive())
     {
@@ -186,13 +207,10 @@ bool Start()
     savePress.Reset();
     loadPress.Reset();
     const bool watching = jc2::WatchWindow("QuickSave::Poll", Poll, 20);
-    if (*logPath)
-    {
-        char line[160];
-        sprintf_s(line, "Watching Quick Save and Quick Load (actions %u and %u) for slot %d.",
-            saveKey.action, loadKey.action, slot);
-        Log(watching ? line : "Could not register the key watcher.");
-    }
+    char line[160];
+    sprintf_s(line, "Watching Quick Save and Quick Load (actions %u and %u) for slot %d.",
+        saveKey.action, loadKey.action, slot);
+    Log(watching ? line : "Could not register the key watcher.");
     return watching;
 }
 }
@@ -212,14 +230,11 @@ extern "C" __declspec(dllexport) void __cdecl InitializeASI()
     const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(image);
     const bool supported = dos && dos->e_magic == IMAGE_DOS_SIGNATURE &&
         Supported(*reinterpret_cast<const IMAGE_NT_HEADERS32*>(image + dos->e_lfanew)) && StockCode();
-    slot = quicksave::SlotSetting(GetPrivateProfileIntW(L"General", L"Slot", quicksave::kDefaultSlot, ini.c_str()));
-    if (jc2::logging::Enabled(ini.c_str(), L"General"))
-    {
-        const auto log = root / L"JC2QuickSave.log";
-        wcscpy_s(logPath, log.c_str());
-        DeleteFileW(log.c_str());
-        Log(supported ? "Quick Save " MOD_VERSION " loaded." : "Quick Save " MOD_VERSION " unsupported executable.");
-    }
+    wcscpy_s(iniPath, ini.c_str());
+    slot = quicksave::SlotSetting(GetPrivateProfileIntW(L"General", L"Slot", quicksave::kDefaultSlot, iniPath));
+    const auto log = root / L"JC2QuickSave.log";
+    logFile.Begin(log.c_str(), jc2::logging::Enabled(iniPath, L"General"));
+    Log(supported ? "Quick Save " MOD_VERSION " loaded." : "Quick Save " MOD_VERSION " unsupported executable.");
     if (!supported)
         return;
     if (!jc2::ScheduleStartup("QuickSave::Install", Start))

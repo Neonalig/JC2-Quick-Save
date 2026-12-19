@@ -4,7 +4,7 @@
   "name": "Quick Save",
   "asi": "JC2QuickSave.asi",
   "section": "General",
-  "frameworkVersion": "0.10.0",
+  "frameworkVersion": "0.11.0",
   "settings": [
     {
       "key": "Slot",
@@ -16,7 +16,7 @@
       "min": 1,
       "max": 10,
       "step": 1,
-      "apply": "restart"
+      "apply": "immediate"
     },
     {
       "key": "Logging",
@@ -24,7 +24,7 @@
       "description": "Record diagnostic information in the mod log.",
       "default": "0",
       "group": "Diagnostics",
-      "apply": "restart",
+      "apply": "immediate",
       "choices": [
         {
           "value": "0",

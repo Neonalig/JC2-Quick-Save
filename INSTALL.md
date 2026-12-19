@@ -1,6 +1,6 @@
 # Quick Save
 
-Install Asset Composition 0.10.0 or later and deploy the ZIP through Vortex. Open **Mods** in the main or pause menu, choose Quick Save, pick the slot, accept changes and restart JC2. Settings are saved per profile.
+Install Asset Composition 0.11.0 or later and deploy the ZIP through Vortex. Open **Mods** in the main or pause menu, choose Quick Save, pick the slot and accept changes. Settings apply at once, without a restart, and are saved per profile.
 
 | Key | Action |
 | --- | --- |
@@ -19,5 +19,7 @@ With Spawn Helper set to anything but Claimed Outposts, free-roam saves, includi
 4. In free roam, press F7. Check the Quick Save toast and that the pause menu's Load Game list shows slot 10 updated.
 5. Move somewhere else, press F8. Check the game loads back to the saved spot.
 6. Start a mission and press F7. Check Quick Save Unavailable and no save is written.
-7. Choose an empty slot in Mods > Quick Save, restart, press F8. Check No Quick Save.
-8. Rebind Quick Save in Controls, restart and check the new key saves and F7 no longer does.
+7. Choose an empty slot in Mods > Quick Save, resume without restarting, press F8. Check No Quick Save.
+8. With Diagnostic Logging on, change the slot in Mods and resume. Check one `Applied saved settings: Slot=...` line. Press F7 and check the new slot is written.
+9. Turn Diagnostic Logging off and on again mid-session. Check the log appends rather than restarts.
+10. Rebind Quick Save in Controls, restart and check the new key saves and F7 no longer does.
