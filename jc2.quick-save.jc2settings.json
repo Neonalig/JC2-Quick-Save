@@ -2,7 +2,7 @@
   "version": 1,
   "id": "jc2.quick-save",
   "name": "Quick Save",
-  "asi": "JC2QuickSave.asi",
+  "asi": "QuickSave.asi",
   "section": "General",
   "frameworkVersion": "0.11.0",
   "settings": [

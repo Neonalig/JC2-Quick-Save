@@ -1,6 +1,6 @@
 {
   "requires": {
-    "JC2 Asset Composition": ">=0.11.0"
+    "Asset Composition": ">=0.27.3"
   },
   "category": "Saved Games",
   "description": "Adds Quick Save (F7) and Quick Load (F8) keys, rebindable under Controls.",

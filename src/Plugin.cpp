@@ -216,7 +216,7 @@ extern "C" __declspec(dllexport) void __cdecl InitializeASI()
     image = reinterpret_cast<BYTE*>(GetModuleHandleW(nullptr));
     wcscpy_s(iniPath, ini.c_str());
     slot = quicksave::SlotSetting(GetPrivateProfileIntW(L"General", L"Slot", quicksave::kDefaultSlot, iniPath));
-    const auto log = root / L"JC2QuickSave.log";
+    const auto log = root / L"QuickSave.log";
     logFile.Begin(log.c_str(), jc2::logging::Enabled(iniPath, L"General"));
     Log("Quick Save " MOD_VERSION " loaded.");
     if (!jc2::ScheduleStartup("QuickSave::Install", Start))
