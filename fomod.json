@@ -3,5 +3,17 @@
     "JC2 Asset Composition": ">=0.11.0"
   },
   "category": "Saved Games",
-  "description": "Adds Quick Save (F7) and Quick Load (F8) keys, rebindable under Controls."
+  "description": "Adds Quick Save (F7) and Quick Load (F8) keys, rebindable under Controls.",
+  "build": {
+    "kind": "cmake"
+  },
+  "cover": {
+    "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8190/ss_644559365e5b261daaedaf8809f27f0beeda979b.1920x1080.jpg?t=1796387795",
+    "sha256": "2E591FF97B326C685613B4690330F08AC028AF0ADB83FCA82A83EB810553447A",
+    "options": {
+      "Top": "QUICK",
+      "Bottom": "SAVE",
+      "Caption": "Save and load with one key"
+    }
+  }
 }
