@@ -2,17 +2,6 @@
 
 int main()
 {
-    IMAGE_NT_HEADERS32 nt{};
-    nt.Signature = IMAGE_NT_SIGNATURE;
-    nt.FileHeader.Machine = IMAGE_FILE_MACHINE_I386;
-    nt.FileHeader.TimeDateStamp = 0x4C1B5791;
-    nt.OptionalHeader.SizeOfImage = 0x10D2000;
-    if (!Supported(nt))
-        return 1;
-    ++nt.FileHeader.TimeDateStamp;
-    if (Supported(nt))
-        return 2;
-
     using namespace quicksave;
     if (SlotSetting(0) != 10 || SlotSetting(11) != 10 || SlotSetting(-1) != 10 || SlotSetting(1) != 1 || SlotSetting(10) != 10)
         return 3;

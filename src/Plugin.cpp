@@ -42,19 +42,6 @@ void Log(const char* message)
     logFile.Write(message);
 }
 
-bool Supported(const IMAGE_NT_HEADERS32& nt)
-{
-    return nt.Signature == IMAGE_NT_SIGNATURE && nt.FileHeader.Machine == IMAGE_FILE_MACHINE_I386 &&
-        nt.FileHeader.TimeDateStamp == 0x4C1B5791 && nt.OptionalHeader.SizeOfImage == 0x10D2000;
-}
-
-bool StockCode()
-{
-    return !std::memcmp(image + kSaveGame, "\x55\x8B\xEC\x8B\x45\x08\x8B\x0D\x34\xFC\x18\x01", 12) &&
-        !std::memcmp(image + kLoadGame, "\x55\x8B\xEC\x8B\x45\x08\x56\x50\x8B\xF1", 10) &&
-        !std::memcmp(image + kSaveAvailable, "\x55\x8B\xEC\xA1\x34\xFC\x18\x01\x80\x78\x65\x00", 12);
-}
-
 BYTE* Game()
 {
     return Read<BYTE*>(image, kGame);
@@ -227,16 +214,11 @@ extern "C" __declspec(dllexport) void __cdecl InitializeASI()
     const auto root = std::filesystem::path(exe).parent_path();
     const auto ini = jc2::SettingsFile(root, "jc2.quick-save");
     image = reinterpret_cast<BYTE*>(GetModuleHandleW(nullptr));
-    const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(image);
-    const bool supported = dos && dos->e_magic == IMAGE_DOS_SIGNATURE &&
-        Supported(*reinterpret_cast<const IMAGE_NT_HEADERS32*>(image + dos->e_lfanew)) && StockCode();
     wcscpy_s(iniPath, ini.c_str());
     slot = quicksave::SlotSetting(GetPrivateProfileIntW(L"General", L"Slot", quicksave::kDefaultSlot, iniPath));
     const auto log = root / L"JC2QuickSave.log";
     logFile.Begin(log.c_str(), jc2::logging::Enabled(iniPath, L"General"));
-    Log(supported ? "Quick Save " MOD_VERSION " loaded." : "Quick Save " MOD_VERSION " unsupported executable.");
-    if (!supported)
-        return;
+    Log("Quick Save " MOD_VERSION " loaded.");
     if (!jc2::ScheduleStartup("QuickSave::Install", Start))
         Log("Could not schedule startup. Check Asset Composition 0.9.8 or later.");
 }
