@@ -1,6 +1,6 @@
 # Quick Save
 
-Install Asset Composition 0.11.0 or later and deploy the ZIP through Vortex. Open **Mods** in the main or pause menu, choose Quick Save, pick the slot and accept changes. Settings apply at once, without a restart, and are saved per profile.
+Install [Asset Composition](https://github.com/Neonalig/JC2-Asset-Composition) and deploy the ZIP through Vortex. Open **Mods** in the main or pause menu, choose Quick Save, pick the slot and accept changes. Settings apply at once, without a restart, and are saved per profile.
 
 | Key | Action |
 | --- | --- |
@@ -9,7 +9,7 @@ Install Asset Composition 0.11.0 or later and deploy the ZIP through Vortex. Ope
 
 Rebind both under **Options > Controls > General**. F7 is the game's own unused Quick Save binding. Quick Save works wherever the pause menu allows saving. Missions and other no-save moments show Quick Save Unavailable. Quick Save overwrites the chosen slot without asking, so keep manual saves in other slots.
 
-With Spawn Helper set to anything but Claimed Outposts, free-roam saves, including quick saves, resume at the landing Spawn Helper picks rather than where you stood.
+With [Spawn Helper](https://github.com/Neonalig/JC2-Spawn-Helper) set to anything but Claimed Outposts, free-roam saves, including quick saves, resume at the landing Spawn Helper picks rather than where you stood.
 
 ## Test
 
